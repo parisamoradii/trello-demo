@@ -1,0 +1,389 @@
+$bg-blue: #2f7cab;
+$list-bg: #e6e8eb;
+$card-bg: #ffffff;
+$text-dark: #2c2c2c;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+button {
+  background-color: initial;
+  border: initial;
+}
+
+ul {
+  list-style-type: none;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.text-left {
+  align-items: left;
+}
+
+.text-xl {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.gap-5 {
+  display: flex;
+  gap: 20px;
+}
+
+body {
+  background-color: $bg-blue;
+  color: white;
+  min-height: 100vh;
+}
+
+.board-header {
+  padding: 16px 24px;
+
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.board {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 24px 24px;
+
+}
+
+.list {
+  background-color: $list-bg;
+  width: 260px;
+  border-radius: 4px;
+  padding: 12px;
+  color: $text-dark;
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  input {
+    width: 100%;
+    height: 30px;
+  }
+}
+
+.card {
+  background-color: $card-bg;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+
+  p {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  .comment {
+    font-size: 12px;
+    background-color: #f1f2f4;
+    padding: 4px 6px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+}
+
+.add-card {
+  background: none;
+  border: none;
+  color: #5e6c84;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+  padding: 6px;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+  }
+}
+
+.add-list {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  padding: 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 260px;
+  text-align: left;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+.dots {
+  cursor: pointer;
+  border: initial;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.pointer {
+  cursor: pointer;
+}
+
+.todo-list-operations {
+  position: relative;
+
+  .operations {
+    width: 260px;
+    background-color: $card-bg;
+    position: absolute;
+    left: 0;
+    top: 100%;
+  }
+}
+
+
+/* ================= SCSS ================= */
+/* comments-modal.scss */
+.cm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cm-modal {
+  width: 520px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5e7eb;
+
+  &__title {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__close {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #6b7280;
+  }
+}
+
+.cm-list {
+  padding: 16px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.cm-item {
+  background: #f3f4f6;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 10px;
+
+  &__meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 4px;
+  }
+
+  &__author {
+    color: #2563eb;
+    font-weight: 500;
+  }
+
+  &__text {
+    font-size: 14px;
+    color: #111827;
+  }
+}
+
+.cm-input {
+  padding: 0 16px 12px;
+
+  &__textarea {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 8px;
+    resize: none;
+    font-size: 14px;
+
+    &:focus {
+      outline: none;
+      border-color: #3b82f6;
+    }
+  }
+}
+
+.cm-actions {
+  padding: 0 16px 16px;
+  display: flex;
+  justify-content: flex-end;
+
+  &__submit {
+    background: #22c55e;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover {
+      background: #16a34a;
+    }
+  }
+}
+
+.card-creat {
+  display: flex;
+  flex-direction: column;
+  gap: px;
+}
+
+.creat-card {
+  margin-block: 6px;
+  font-size: 15px;
+  display: flex;
+  background-color: rgb(0, 128, 0, 0.7);
+  color: white;
+  padding-inline: 15px;
+  padding-block: 5px;
+  border-radius: 3px;
+  font-weight: 700;
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.3),
+    0 10px 20px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    background-color: rgb(0, 128, 0, 0.8);
+    border-radius: 4px;
+  }
+}
+
+
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+
+}
+
+.h-10 {
+  height: 50px;
+
+}
+
+.operations {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 200px;
+  padding: 12px;
+
+  .header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+
+    h4 {
+      flex-grow: 1;
+      font-size: 14px;
+      font-weight: 600;
+      margin: 0;
+      display: flex;
+      flex-grow: 1;
+      justify-content: center;
+      color: grey;
+
+    }
+
+    button {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: #888;
+
+      &:hover {
+        color: #555;
+      }
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 8px 0;
+  }
+
+  .action-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      font-size: 14px;
+      color: #333;
+      padding: 6px 0;
+      cursor: pointer;
+
+      &:hover {
+        color: #d9534f; // رنگ قرمز برای delete
+      }
+    }
+  }
+}
+
+
+
+.justify-contact {
+  justify-content: center;
+}
+
+.w-max-content{
+  width: max-content;
+}
